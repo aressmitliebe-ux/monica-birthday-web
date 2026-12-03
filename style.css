@@ -1,0 +1,423 @@
+body {
+    background-image: url("background web.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+
+.welcome {
+    font-size: 28px;
+    background-color: rgba(255, 255, 255, 0.75);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.welcome h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 50px;
+    font-weight: 600;
+}
+
+.welcome p {
+    font-family: 'Lora', serif;
+    font-size: 21px;
+}
+
+.welcome button, .welcome a {
+    display: inline-block;
+    font-family: 'Lora', serif;
+    font-size: 16px;
+
+    background-color: #789B78;
+    color: white;
+
+    padding: 14px 28px;
+    border: none;
+    border-radius: 30px;
+
+    cursor: pointer;
+    transition: 0.3s;
+
+    text-decoration: none;
+}
+
+.welcome button:hover, .welcome a:hover {
+    background-color: #557A5B;
+    transform: scale(1.05);
+}
+
+.subtitle {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #789B78;
+}
+
+.small-text {
+    font-size: 13px;
+    font-style: italic;
+    color: #789B78;
+    margin-top: 20px;
+}
+
+/* Animasi halaman muncul */
+body {
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animasi halaman menghilang */
+body.fade-out {
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.flower {
+    position: fixed;
+    bottom: -30px;
+    font-size: 22px;
+    pointer-events: none;
+    animation: floatFlower 3s ease-out forwards;
+    z-index: 10;
+}
+
+@keyframes floatFlower {
+    0% {
+        opacity: 0;
+        transform: translateY(0) rotate(0deg);
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-100vh) rotate(180deg);
+    }
+}
+
+/* Layar khusus amplop */
+.letter-container {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+
+    justify-content: center;
+    align-items: center;
+}
+
+/* Bentuk amplop */
+.envelope {
+    position: relative;
+    width: 320px;
+    height: 210px;
+    cursor: pointer;
+
+    opacity: 0;
+    transform: translateY(100vh);
+}
+
+/* Animasi muncul dari bawah */
+.letter-container.show .envelope {
+    animation: envelopeRise 1s ease forwards;
+}
+
+@keyframes envelopeRise {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Badan amplop */
+.envelope-body {
+    position: absolute;
+    inset: 0;
+    background: #4eb671;
+    border-radius: 7px;
+    z-index: 2;
+
+    clip-path: polygon(
+        0 0, 50% 55%, 100% 0,
+        100% 100%, 0 100%
+    );
+}
+
+/* Tutup amplop */
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #466B50;
+    clip-path: polygon(0 0, 50% 55%, 100% 0);
+    z-index: 3;
+    transform-origin: top;
+    transition: transform 0.7s ease;
+    backface-visibility: hidden;
+}
+
+.envelope-flap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: #9FE6AD;
+}
+
+.envelope::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    border: 2px solid #466B50;
+    border-radius: 4px;
+
+    z-index: 4;
+    pointer-events: none;
+}
+
+/* Kertas surat */
+.letter {
+    position: absolute;
+    width: 85%;
+    height: 160px;
+    left: 50%;
+    top: 50%;
+
+    box-sizing: border-box;
+    padding: 25px;
+    background: #FFFDF4;
+    border-radius: 8px;
+    z-index: 1;
+
+    transform: translate(-50%, -50%);
+    transform-origin: center center;
+
+    transition:
+        width 0.8s ease,
+        height 0.8s ease,
+        border-radius 0.8s ease;
+}
+
+/* Animasi membuka tutup amplop */
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+/* Kertas keluar dari amplop */
+.envelope.open .letter {
+    width: min(85vw, 700px);
+    height: 82vh;
+    border-radius: 15px;
+    z-index: 100;
+
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.2);
+    overflow-y: auto;
+}
+
+/* Isi surat */
+.letter-content {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.envelope.open .letter-content {
+    opacity: 1;
+    transition-delay: 0.8s;
+}
+
+.letter-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: #466B50;
+    margin-bottom: 25px;
+}
+
+.letter-content p {
+    font-family: 'Lora', serif;
+    font-size: 17px;
+    line-height: 1.9;
+    color: #526653;
+    text-align: left;
+}
+
+.letter-date {
+    text-align: right !important;
+    font-size: 13px !important;
+    color: #789B78 !important;
+}
+
+.signature {
+    margin-top: 35px;
+    text-align: right !important;
+    font-style: italic;
+}
+
+.next-memories {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 25px;
+
+    background: #789B78;
+    color: white;
+    border-radius: 30px;
+
+    font-family: 'Lora', serif;
+    font-size: 14px;
+    text-decoration: none;
+
+    transition: 0.3s;
+}
+
+.next-memories:hover {
+    background: #557A5B;
+    transform: scale(1.05);
+}
+
+/* HALAMAN SCRAPBOOK */
+
+.memories-page {
+    width: 100%;
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 35px 20px;
+    text-align: center;
+    background: rgba(255, 253, 244, 0.88);
+}
+
+.memories-subtitle {
+    font-family: 'Lora', serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #789B78;
+}
+
+.memories-page h1 {
+    font-family: 'Playfair Display', serif;
+    color: #315D42;
+    font-size: 38px;
+}
+
+.flipbook {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 25px auto;
+}
+
+.flipbook img {
+    height: 65vh;
+    max-width: 85vw;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 12px rgba(0,0,0,0.2));
+    border-radius: 4px;
+}
+
+.page-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+.page-controls button {
+    background: #789B78;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+#pageNumber {
+    font-family: 'Lora', serif;
+    color: #466B50;
+}
+
+.memories-hint {
+    font-family: 'Lora', serif;
+    font-size: 13px;
+    font-style: italic;
+    color: #789B78;
+}
+
+.book-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto;
+}
+
+#book {
+    margin: auto;
+}
+
+#pageNumber {
+    font-family: 'Lora', serif;
+    color: #466B50;
+    text-align: center;
+}
+
+#finalLink {
+    display: none;
+    margin: 20px auto;
+    padding: 12px 25px;
+    background: #789B78;
+    color: white;
+    border-radius: 30px;
+    text-decoration: none;
+    font-family: 'Lora', serif;
+    transition: 0.3s;
+}
+
+#finalLink:hover {
+    background: #466B50;
+    transform: scale(1.05);
+}
+
+.music-player {
+    text-align: center;
+    margin: 20px auto;
+    font-family: 'Lora', serif;
+    color: #526653;
+}
+
+.music-player button {
+    font-family: 'Lora', serif;
+    font-size: 15px;
+    background: #789B78;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.music-player button:hover {
+    background: #557A5B;
+    transform: scale(1.05);
+}

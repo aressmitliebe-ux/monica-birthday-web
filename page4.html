@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>One Last Thing ♡</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Lora&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .final-card {
+            width: min(700px, 90%);
+            padding: 45px 55px;
+            background: rgba(255, 255, 255, 0.78);
+            border-radius: 25px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .final-subtitle {
+            font-family: 'Lora', serif;
+            font-size: 13px;
+            letter-spacing: 4px;
+            color: #789B78;
+        }
+
+        .final-card h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            color: #315D42;
+            margin: 25px 0;
+        }
+
+        .final-card p {
+            font-family: 'Lora', serif;
+            font-size: 17px;
+            line-height: 1.9;
+            color: #526653;
+        }
+
+        .final-message {
+            margin-top: 25px;
+            font-style: italic;
+        }
+
+        .birthday-again {
+            font-family: 'Playfair Display', serif !important;
+            font-size: 25px !important;
+            color: #466B50 !important;
+            margin-top: 30px;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 30px;
+            background: #789B78;
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-family: 'Lora', serif;
+            transition: 0.3s;
+        }
+
+        .back-button:hover {
+            background: #557A5B;
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 600px) {
+            .final-card {
+                padding: 30px 22px;
+            }
+
+            .final-card h1 {
+                font-size: 30px;
+            }
+
+            .final-card p {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="music/background.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="final-card">
+
+        <p class="final-subtitle">
+            A LITTLE NOTE FOR YOU ♡
+        </p>
+
+        <h1>Let's keep making more memories together ♡</h1>
+
+        <p>
+            Thank you for being you, for all the smiles, <br>
+            laughter, and stories we've shared.
+        </p>
+
+        <p>
+            I hope this new chapter of your life brings you happiness, <br> 
+            beautiful opportunities, and don't forget... <br>
+            I'm here whenever you need someone to talk to.
+        </p>
+
+        <p class="birthday-again">
+            Happy Birthday once again! ♡
+        </p>
+
+        <a href="index.html" class="back-button">
+            Back to the beginning ♡
+        </a>
+
+    </div>
+
+    <script>
+    const bgMusic = document.getElementById("bgMusic");
+
+    bgMusic.volume = 0.65;
+
+    const savedTime = sessionStorage.getItem("musicTime");
+
+    if (savedTime !== null) {
+        bgMusic.currentTime = Number(savedTime);
+        bgMusic.play().catch(() => {});
+    }
+
+    bgMusic.addEventListener("timeupdate", function() {
+        sessionStorage.setItem("musicTime", bgMusic.currentTime);
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <title>Our Little Memories ♡</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Lora&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Library untuk efek membalik halaman -->
+    <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+</head>
+
+<body>
+    <audio id="bgMusic" loop>
+        <source src="music/background.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="monokrom">
+        <source src="music/monokrom.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="memories-page">
+
+        <p class="memories-subtitle">
+            A COLLECTION OF OUR LITTLE MOMENTS
+        </p>
+
+        <h1>Our Little Memories ♡</h1>
+
+        <!-- Area buku -->
+        <div class="book-area">
+            <div id="book"></div>
+        </div>
+
+        <div class="music-player">
+            <p>A little song for our memories ♡</p>
+
+            <button id="playMonokrom">
+                ▶ Play Monokrom
+            </button>
+        </div>
+
+        <p id="pageNumber">1 / 6</p>
+
+        <p class="memories-hint">
+            Drag the corner to turn the page ♡
+        </p>
+
+        <a href="page4.html" id="finalLink">
+            One last thing... ♡
+        </a>
+
+    </div>
+
+    <script>
+        // Ambil tempat untuk menampilkan buku
+        const bookElement = document.getElementById("book");
+
+        // Atur efek buku
+        const pageFlip = new St.PageFlip(bookElement, {
+
+            width: 620,
+            height: 479,
+
+            size: "fixed",
+
+            minWidth: 300,
+            maxWidth: 1300,
+
+            minHeight: 232,
+            maxHeight: 1004,
+
+            showCover: true,
+            usePortrait: true,
+
+            flippingTime: 1000,
+
+            drawShadow: true,
+            maxShadowOpacity: 0.5,
+
+            useMouseEvents: true,
+            showPageCorners: true,
+            disableFlipByClick: true,
+
+            mobileScrollSupport: false
+        });
+
+        // Masukkan keenam halaman scrapbook
+        pageFlip.loadFromImages([
+            "scrapbook/page-1.png",
+            "scrapbook/page-2.png",
+            "scrapbook/page-3.png",
+            "scrapbook/page-4.png",
+            "scrapbook/page-5.png",
+            "scrapbook/page-6.png"
+        ]);
+
+        pageFlip.on("flip", function(event) {
+
+            document.getElementById("pageNumber").textContent =
+                (event.data + 1) + " / 6";
+            const finalLink = document.getElementById("finalLink");
+
+            if (event.data === 5) {
+                finalLink.style.display = "inline-block";
+            } else {
+                finalLink.style.display = "none";
+            }
+        });
+        </script>
+
+        <script>
+        const savedTime = sessionStorage.getItem("musicTime");
+
+        bgMusic.volume = 0.65;
+
+        bgMusic.addEventListener("timeupdate", function() {
+            sessionStorage.setItem("musicTime", bgMusic.currentTime);
+        });
+
+        if (savedTime !== null) {
+            bgMusic.currentTime = Number(savedTime);
+            bgMusic.play().catch(() => {});
+        }
+        </script>
+
+        <script>
+        const mono = document.getElementById("monokrom");
+        const monoButton = document.getElementById("playMonokrom");
+        const bgMusic = document.getElementById("bgMusic");
+
+        mono.volume = 0.7;
+
+        monoButton.addEventListener("click", function() {
+            if (mono.paused) {
+                bgMusic.pause();
+
+                mono.currentTime = 120;
+                mono.play();
+                monoButton.textContent = "Ⅱ Pause Monokrom";
+            } else {
+                mono.pause();
+                bgMusic.play().catch(() => {});
+                monoButton.textContent = "▶ Play Monokrom";
+            }
+        });
+
+        mono.addEventListener("timeupdate", function() {
+            if (mono.currentTime >= 177) {
+                mono.pause();
+                mono.currentTime = 120;
+                monoButton.textContent = "▶ Play Monokrom";
+                bgMusic.play().catch(() => {});
+            }
+        });
+
+        mono.addEventListener("ended", function() {
+            monoButton.textContent = "▶ Play Monokrom";
+            bgMusic.play().catch(() => {});
+        });
+        </script>
+</body>
+</html>

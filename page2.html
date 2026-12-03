@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <title>Happy Birthday, Monica!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="music/background.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="welcome">
+        <p class="subtitle">A LITTLE SURPRISE FOR YOU</p>
+
+        <h1>Happy Birthday, Monicaa! ♡</h1>
+
+        <p>
+            Ada bekantan lari-lari,
+            larinya ke arah Jogja. <br>
+            Cuma mau ngasih tahu hari ini,
+            kalau kamu udah makin tua.
+        </p>
+
+        <button class="present-button" id="openLetter">
+            Click to open your letter ♡
+        </button>
+
+        <div class="letter-container" id="letterContainer">
+        <div class="envelope" id="envelope">
+        <div class="envelope-flap"></div>
+        <div class="envelope-body"></div>
+
+        <!-- KERTAS SURAT -->
+        <div class="letter">
+
+            <!-- ISI SURAT -->
+            <div class="letter-content">
+
+                <p class="letter-date">03 December 2026</p>
+
+                <h2>Dear Monica, ♡</h2>
+
+                <p>
+                    Happy birthday, Monicaaa!
+                </p>
+
+                <p>
+                    Semogaa kamu panjang umur, sehat selalu, makin pinter, makin cantik, tetep sayang sama keluarga, dan cita-cita kamu bisa tercapai nantinya. 
+                    Semoga hari ini bisa jadi hari yang spesial buat kamu, and semoga juga semua doa-doa yg selama ini kamu doain bisa dikabulkan sama Tuhan.
+                    Semoga juga pertemanan kita bakal gini terus yess, and kita bisa saling terbuka satu sama lain, jangan ragu kalau mau cerita ke aku yaa!
+                    Ceritain semuanya ke aku, mau yang kamu anggep penting atau ngga pun buat aku semuanya penting, jangan pernah nganggep cerita kamu itu ga penting buat aku, jdi cerita aja yaa!
+                </p>
+
+                <p>
+                    Semangat terus yaa mon, aku tau mungkin sekarang atau malah dari dulu kmu tuh banyak masalah, banyak pikiran, banyak hal yang bikin kamu sedih. 
+                    Kamu gapapa sedih atau cape sama keadaan tapi jangan terlalu lama berlarut dalam kesedihan ya, aku juga ngerti mungkin kalau kamu cerita hal-hal yang menurut kamu itu 'gak penting', kamu ngerasa weird ya aneh karena dari dulu jarang kayak gitu, but gapapa seiring berjalannya waktu kamu bisa ngerasa itu ga aneh lagi karena aku bakal dengerin semuanyaa.
+                    Aku juga tau kamu tuh orang yang kuat, and aku yakin kamu pasti bisa lewatin semuanya. Aku juga bangga banget sama pencapaian-pencapaian yang udah kamu lewatin, ga harus besar, aku juga beruntung banget bisa punya temen kayak kamu, yang baik, yang perhatian, yang lawak & kocak, temen yang bisa bikin aku senyum sama ketawa terus tiap hari. 
+                    Aku seneng banget bisa kenal sama kamu, bisa jadi temen deket kamu, bisa cerita hal serandom apapun itu ke kamu, bisa dengerin cerita kamu, bisa ketawa bareng kamu, bisa bikin kamu ketawa, bisa bikin kamu senyum, bisa bikin kamu bahagia. 
+                </p>
+
+                <p>
+                    Aku juga mau minta maaf kalau selama ini aku ada salah sama kamu, sekecil apapun itu. 
+                    Aku juga mau bilang makasih karena udah slalu ada buat aku, selalu dukung aku, selalu dengerin aku, selalu mau bantuin aku, udah baik sama aku.
+                    Semoga kita bisa slalu bareng sampe nanti kita udah tua yes!
+                    Semoga juga di umur kamu yang ke-16 ini bisa berlimpah rezeki dan juga kebahagiaan buat kamu, semoga juga kamu bisa dapetin banyak pengalaman baru yang bisa bikin kamu makin dewasa.
+                    Semoga juga perjalanan SMA kita bisa seru bgt kayak pas di damian dulu dan bisa dapetin nilai bagus, terutama buat rapot semester ini!
+                    This is your present from me! Maaf ya aku sekarang baru bisa ngasih ini aja, tapi semoga kamu tetep sukaa!
+                </p>
+
+                <p class="signature">
+                    With love, <br>
+                    Claresta ♡
+                </p>
+
+                <a href="page3.html" class="next-memories">
+                    Open Our Memories ♡ →
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    const music = document.getElementById('bgMusic');
+
+    music.volume = 0.65;
+
+    const savedTime = sessionStorage.getItem('musicTime');
+
+    if (savedTime !== null) {
+        music.currentTime = Number(savedTime);
+        music.play().catch(() => {});
+    }
+
+    document.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', function(event) {
+            const tujuan = this.getAttribute('href');
+
+            if (tujuan && tujuan.endsWith('.html')) {
+                event.preventDefault();
+
+                sessionStorage.setItem('musicTime', music.currentTime);
+
+                document.body.classList.add('fade-out');
+
+                setTimeout(() => {
+                    window.location.href = tujuan;
+                }, 500);
+            }
+        });
+    });
+    </script>
+
+    <script>
+    const flowers = ['🌼', '🌸', '✿'];
+    for (let i = 0; i < 8; i++) {
+        const flower = document.createElement('span');
+
+        flower.classList.add('flower');
+        flower.textContent = flowers[i % flowers.length];
+
+        flower.style.left = Math.random() * 100 + 'vw';
+        flower.style.animationDelay = Math.random() * 2 + 's';
+
+        document.body.appendChild(flower);
+    }
+    </script>
+
+    <script>
+        const openButton = document.getElementById('openLetter');
+        const letterContainer = document.getElementById('letterContainer');
+        const envelope = document.getElementById('envelope');
+
+        openButton.addEventListener('click', function() {
+            // Sembunyikan semua tulisan halaman birthday
+            document.querySelectorAll('.welcome > :not(#letterContainer)')
+                .forEach(element => {
+                    element.style.display = 'none';
+                });
+
+            // Tampilkan layar amplop
+            letterContainer.style.display = 'flex';
+
+            // Jalankan animasi amplop
+            requestAnimationFrame(() => {
+                letterContainer.classList.add('show');
+            });
+        });
+        envelope.addEventListener('click', function() {
+            envelope.classList.toggle('open');
+        });
+    </script>
+</body>
+</html>
